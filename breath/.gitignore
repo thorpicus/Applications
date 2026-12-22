@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dev-dist/
+.turbo/
+*.tsbuildinfo
+# Settings (none are secret, but keep local overrides local); the example is kept
+.env
+.env.*
+!.env.example
+
+# apps/web/app/routeTree.gen.ts (made by the TanStack Router plugin) is kept in git on purpose: tsc needs it to
+# type-check the web app, and a fresh clone or CI has no Vite run to make it. `bun run verify` builds the web app
+# first, which writes it again, so a route added without it is caught.

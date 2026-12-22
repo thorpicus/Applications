@@ -1,0 +1,40 @@
+/*
+ * The app's own colours, on top of the design tokens in @breath/ui (global.css), so they follow the light and
+ * dark themes. A session's two states have colours of their own, and the words say which it is too.
+ */
+
+:root {
+	--breathe: hsl(212, 75%, 44%);
+	--hold: hsl(252, 60%, 52%);
+	/* the progress charts' one series: the validated categorical slot 1, light and dark */
+	--chart-1: #257de0;
+	--chart-grid: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.dark {
+	--breathe: hsl(211, 84%, 57%);
+	--hold: hsl(250, 75%, 74%);
+	--chart-1: #338ced;
+}
+
+/* The session screen: big tabular figures that don't jump as they count */
+.timer-figure {
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.02em;
+}
+
+/* Safe areas on phones with a notch, when installed full screen */
+.safe-bottom {
+	padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* The breathing guide's circle follows the clock in small steps; with reduced motion it jumps between them */
+.breath-circle {
+	transition: transform 0.1s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.breath-circle {
+		transition: none;
+	}
+}

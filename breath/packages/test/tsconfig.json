@@ -1,0 +1,4 @@
+{
+	"extends": "@breath/typescript/server",
+	"include": ["src"]
+}

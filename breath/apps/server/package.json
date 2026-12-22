@@ -1,0 +1,22 @@
+{
+	"name": "@breath/server",
+	"type": "module",
+	"private": true,
+	"main": "src/server.ts",
+	"scripts": {
+		"dev": "bun --env-file=../../.env --watch ./src/server.ts",
+		"prod": "bun --env-file=../../.env ./src/server.ts",
+		"health": "bun --env-file=../../.env ./src/health.ts",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@breath/env": "workspace:*",
+		"@breath/lib": "workspace:*",
+		"hono": "catalog:"
+	},
+	"devDependencies": {
+		"@breath/typescript": "workspace:*",
+		"@types/bun": "catalog:",
+		"typescript": "catalog:"
+	}
+}

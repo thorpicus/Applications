@@ -1,0 +1,15 @@
+{
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"workspaces": {
+		"apps/web": {
+			"entry": ["app/main.tsx", "app/routes/**/*.tsx"],
+			"project": ["app/**/*.{ts,tsx,css}", "src/**/*.{ts,tsx,css}"]
+		},
+		"packages/test": {
+			"entry": ["src/**/*.test.ts"]
+		}
+	},
+	"ignoreIssues": {
+		"packages/ui/src/shadcn/**": ["exports", "types"]
+	}
+}

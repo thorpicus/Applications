@@ -1,0 +1,9 @@
+{
+	"name": "@breath/typescript",
+	"private": true,
+	"exports": {
+		"./base": "./base.json",
+		"./server": "./server.json",
+		"./react": "./react.json"
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"name": "@breath/lib",
+	"type": "module",
+	"private": true,
+	"exports": {
+		".": "./src/_index.lib.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@breath/typescript": "workspace:*",
+		"@types/bun": "catalog:",
+		"typescript": "catalog:"
+	}
+}

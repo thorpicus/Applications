@@ -1,0 +1,229 @@
+/* Design tokens and Tailwind setup, as in the Accounts app, with a calm blue brand for breathing. */
+@import "tailwindcss";
+@source "../shadcn/**/*.{ts,tsx}";
+
+@theme {
+	/* Core Structure */
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+
+	/* Component States & Contexts */
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+
+	/* Interactive Elements (Buttons, Badges) */
+	--color-primary: var(--brand-default); /* Maps to your custom brand token */
+	--color-primary-foreground: var(--brand-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+
+	/* Status semantics (alerts, badges, posture indicators) */
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
+	--color-warning: var(--warning);
+	--color-warning-foreground: var(--warning-foreground);
+	--color-info: var(--info);
+	--color-info-foreground: var(--info-foreground);
+
+	/* Form Controls, Borders, and Focus Rings */
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+
+	/* Navigation surface */
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-ring: var(--sidebar-ring);
+
+	/* Border Radii */
+	--radius-lg: var(--radius);
+	--radius-md: calc(var(--radius) - 4px);
+	--radius-sm: calc(var(--radius) - 6px);
+	--radius-xl: calc(var(--radius) + 4px);
+
+	/* Elevation, tuned for a soft glass finish over the flat shadcn defaults */
+	--shadow-color: var(--shadow-tint);
+	--shadow-glass: 0 1px 2px -1px var(--shadow-tint), 0 12px 32px -12px var(--shadow-tint);
+
+	/* Typography */
+	/* System fonts: the app runs offline on this machine, so no web fonts are fetched */
+	--font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+	/* Keep your custom tokens intact */
+	--color-brand: var(--brand-default);
+	--color-brand-dark: var(--brand-dark);
+	--color-brand-light: var(--brand-light);
+	--color-brand-foreground: var(--brand-foreground);
+	--color-text-heading: var(--text-heading);
+	--color-text-body: var(--text-body);
+	--background-image-brand: var(--gradient-brand);
+
+	/* Collapsible open/close motion */
+	--animate-collapsible-down: collapsible-down 200ms ease-out;
+	--animate-collapsible-up: collapsible-up 200ms ease-out;
+
+	@keyframes collapsible-down {
+		from {
+			height: 0;
+			opacity: 0;
+		}
+		to {
+			height: var(--radix-collapsible-content-height);
+			opacity: 1;
+		}
+	}
+
+	@keyframes collapsible-up {
+		from {
+			height: var(--radix-collapsible-content-height);
+			opacity: 1;
+		}
+		to {
+			height: 0;
+			opacity: 0;
+		}
+	}
+}
+
+/* Reusable glass-surface utilities for panels that should sit above the app background */
+@utility glass {
+	background: var(--glass-bg);
+	border: 1px solid var(--glass-border);
+	backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+}
+
+@utility glass-strong {
+	background: var(--glass-bg-strong);
+	border: 1px solid var(--glass-border);
+	backdrop-filter: blur(calc(var(--glass-blur) * 1.5)) saturate(160%);
+	-webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.5)) saturate(160%);
+	box-shadow: var(--shadow-glass);
+}
+
+:root {
+	/* Main Base Variables — warm, editorial neutrals in place of pure grayscale */
+	--background: hsl(40, 33%, 97%);
+	--foreground: hsl(210, 14%, 8%);
+
+	--card: hsl(0, 0%, 100%);
+	--card-foreground: hsl(210, 14%, 8%);
+	--popover: hsl(0, 0%, 100%);
+	--popover-foreground: hsl(210, 14%, 8%);
+
+	--secondary: hsl(36, 22%, 94%);
+	--secondary-foreground: hsl(210, 10%, 12%);
+	--muted: hsl(36, 22%, 94%);
+	--muted-foreground: hsl(30, 5%, 42%);
+	--accent: hsl(36, 22%, 94%);
+	--accent-foreground: hsl(210, 10%, 12%);
+	--destructive: hsl(5, 58%, 42%);
+	--destructive-foreground: hsl(0, 0%, 98%);
+
+	--border: hsl(40, 17%, 86%);
+	--input: hsl(40, 17%, 86%);
+	--ring: hsl(212, 75%, 51%);
+
+	--radius: 0.75rem;
+
+	/* Status semantics, echoing the posture indicators from the intelligence portal */
+	--success: hsl(140, 26%, 33%);
+	--success-foreground: hsl(0, 0%, 98%);
+	--warning: hsl(43, 79%, 30%);
+	--warning-foreground: hsl(0, 0%, 98%);
+	--info: hsl(207, 27%, 33%);
+	--info-foreground: hsl(0, 0%, 98%);
+
+	/* Glass surfaces used for elevated, translucent panels */
+	--glass-bg: hsla(0, 0%, 100%, 0.6);
+	--glass-bg-strong: hsla(0, 0%, 100%, 0.75);
+	--glass-border: hsla(40, 20%, 100%, 0.5);
+	--glass-blur: 16px;
+	--shadow-tint: hsla(210, 20%, 10%, 0.12);
+
+	/* Left-hand navigation surface, one step darker than the page for contrast */
+	--sidebar: hsl(210, 14%, 8%);
+	--sidebar-foreground: hsl(40, 20%, 94%);
+	--sidebar-accent: hsl(210, 12%, 16%);
+	--sidebar-accent-foreground: hsl(40, 20%, 96%);
+	--sidebar-border: hsl(210, 12%, 18%);
+	--sidebar-ring: hsl(212, 75%, 51%);
+
+	/* Your Design Tokens */
+	--brand-default: hsl(212, 75%, 44%); /* white text on it passes WCAG AA */
+	--brand-dark: hsl(212, 70%, 42%);
+	--brand-light: hsl(210, 80%, 82%);
+	--brand-foreground: hsl(0, 0%, 100%);
+	--text-heading: hsl(0, 1%, 14%);
+	--text-body: hsl(0, 1%, 23%);
+	--gradient-brand: linear-gradient(135deg, #257de0 0%, #00b894 100%);
+}
+
+.dark {
+	--brand-default: hsl(211, 84%, 57%);
+	--brand-foreground: hsl(210, 16%, 7%);
+
+	--background: hsl(210, 16%, 7%);
+	--foreground: hsl(40, 20%, 96%);
+
+	--card: hsl(210, 15%, 11%);
+	--card-foreground: hsl(40, 20%, 96%);
+	--popover: hsl(210, 15%, 11%);
+	--popover-foreground: hsl(40, 20%, 96%);
+
+	--secondary: hsl(210, 12%, 16%);
+	--secondary-foreground: hsl(40, 20%, 96%);
+	--muted: hsl(210, 12%, 16%);
+	--muted-foreground: hsl(30, 6%, 65%);
+	--accent: hsl(210, 12%, 16%);
+	--accent-foreground: hsl(40, 20%, 96%);
+	--destructive: hsl(5, 48%, 42%);
+	--destructive-foreground: hsl(0, 0%, 98%);
+
+	--border: hsl(210, 12%, 20%);
+	--input: hsl(210, 12%, 20%);
+	--ring: hsl(211, 84%, 57%);
+
+	--success: hsl(140, 22%, 45%);
+	--warning: hsl(43, 60%, 52%);
+	--info: hsl(207, 35%, 58%);
+
+	--glass-bg: hsla(210, 16%, 14%, 0.55);
+	--glass-bg-strong: hsla(210, 16%, 16%, 0.72);
+	--glass-border: hsla(210, 15%, 60%, 0.16);
+	--shadow-tint: hsla(0, 0%, 0%, 0.45);
+
+	--sidebar: hsl(210, 18%, 5%);
+	--sidebar-foreground: hsl(40, 20%, 94%);
+	--sidebar-accent: hsl(210, 14%, 13%);
+	--sidebar-accent-foreground: hsl(40, 20%, 96%);
+	--sidebar-border: hsl(210, 14%, 15%);
+	--sidebar-ring: hsl(211, 84%, 57%);
+}
+
+body {
+	min-height: 100dvh;
+	font-family: var(--font-sans);
+	background-color: var(--background);
+	background-image:
+		radial-gradient(circle at 15% 0%, hsla(212, 75%, 51%, 0.08), transparent 45%),
+		radial-gradient(circle at 100% 20%, hsla(168, 100%, 36%, 0.06), transparent 40%);
+	background-attachment: fixed;
+}
+
+/* MARK: Recharts Focus Styles */
+.recharts-wrapper *:focus:not(:focus-visible) {
+	outline: none;
+}

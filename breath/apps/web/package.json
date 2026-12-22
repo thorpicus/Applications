@@ -1,0 +1,36 @@
+{
+	"name": "@breath/web",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"dev": "bun --bun vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"clean": "rm -fr ./dist",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@breath/ui": "workspace:*",
+		"@tailwindcss/vite": "catalog:",
+		"@tanstack/react-router": "catalog:",
+		"lucide-react": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"recharts": "catalog:",
+		"sonner": "catalog:",
+		"zustand": "catalog:"
+	},
+	"devDependencies": {
+		"@breath/env": "workspace:*",
+		"@breath/typescript": "workspace:*",
+		"@tanstack/router-plugin": "catalog:",
+		"@types/bun": "catalog:",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"@vitejs/plugin-react": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:",
+		"vite-plugin-pwa": "catalog:",
+		"workbox-window": "^7.4.1"
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"name": "@breath/test",
+	"type": "module",
+	"private": true,
+	"exports": {},
+	"scripts": {
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@breath/typescript": "workspace:*",
+		"@types/bun": "catalog:",
+		"typescript": "catalog:"
+	}
+}

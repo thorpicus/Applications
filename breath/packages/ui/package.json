@@ -1,0 +1,38 @@
+{
+	"name": "@breath/ui",
+	"version": "0.1.0",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"component:add": "bun x --bun shadcn@latest add -o",
+		"typecheck": "tsc --noEmit"
+	},
+	"exports": {
+		"./shadcn/*": "./src/shadcn/*.tsx",
+		"./shadcn/utils": "./src/shadcn/utils.ts",
+		"./shadcn/hooks/*": "./src/shadcn/hooks/*.ts",
+		"./styles/*.css": "./src/styles/*.css"
+	},
+	"dependencies": {
+		"class-variance-authority": "catalog:",
+		"clsx": "catalog:",
+		"lucide-react": "catalog:",
+		"radix-ui": "catalog:",
+		"sonner": "catalog:",
+		"tailwind-merge": "catalog:",
+		"tailwindcss": "catalog:"
+	},
+	"peerDependencies": {
+		"@tanstack/react-router": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:"
+	},
+	"devDependencies": {
+		"@breath/typescript": "workspace:*",
+		"@types/bun": "catalog:",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	}
+}

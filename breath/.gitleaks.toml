@@ -1,0 +1,20 @@
+# Gitleaks configuration, read by `bun run check:secrets` (scripts/scan.sh).
+# Gitleaks' default rules. It scans the project folder (`gitleaks dir`) rather
+# than git history: the git repository is the folder above, shared with other
+# projects. Generated folders are skipped; scan.sh masks node_modules too.
+#
+# A false positive is marked inline with a `gitleaks:allow` comment.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Local, git-ignored and generated files"
+paths = [
+	'''(^|/)\.env$''',
+	'''(^|/)node_modules/''',
+	'''(^|/)\.turbo/''',
+	'''(^|/)dist/''',
+	'''(^|/)dev-dist/''',
+	'''(^|/)bun\.lock$''',
+]

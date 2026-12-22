@@ -1,0 +1,35 @@
+# The production image, run locally: the server serving the built web app on http://localhost:3002,
+# published on this machine only.
+#
+#   bun run preview:up      build and start
+#   bun run preview:down    stop
+name: breath
+
+services:
+  server:
+    build:
+      context: .
+      target: prod-server
+    image: breath-server:preview
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Inside the container it listens on every interface; Docker publishes it locally only
+      HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:3002:3002"
+    # Nothing is written at run time
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped

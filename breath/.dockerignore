@@ -1,0 +1,20 @@
+# Build context for the Dockerfile. Host dependencies and build output are rebuilt inside the image (macOS
+# binaries would not run there). Local settings never land in an image layer.
+.git
+.turbo
+.vscode
+**/node_modules
+**/dist
+**/dev-dist
+**/coverage
+**/*.tsbuildinfo
+**/.cache
+apps/web/app/routeTree.gen.ts
+
+**/.env
+**/.env.*
+!.env.example
+
+Dockerfile
+.dockerignore
+docker-compose*.yml

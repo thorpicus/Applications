@@ -1,0 +1,19 @@
+{
+	"name": "@breath/env",
+	"type": "module",
+	"private": true,
+	"exports": {
+		".": "./src/_index.env.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@breath/typescript": "workspace:*",
+		"@types/bun": "catalog:",
+		"typescript": "catalog:"
+	}
+}
